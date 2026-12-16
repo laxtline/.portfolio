@@ -10,8 +10,6 @@ I wanted one place to share my work and a reason to get better at plain JavaScri
 
 [Open Laxt Line Studio](https://laxtline.suryakant321pradhan.workers.dev/)
 
-Screenshot — coming soon.
-
 ## Tech stack
 
 | Area | What I used |
@@ -82,7 +80,19 @@ I use the live site as the public demo. The media manager has a browser-only sig
 
 ## Screenshots
 
-Screenshots will be added soon.
+I saved these previews in my local project folder.
+
+### Desktop home
+
+![Laxt Line Studio homepage on desktop](Page_Preview/desktop-home.png)
+
+### Project Gallery
+
+![Project Gallery with three columns of media cards](Page_Preview/desktop-gallery.png)
+
+### Mobile home
+
+![Laxt Line Studio homepage on mobile](Page_Preview/mobile-home.png)
 
 ## What I learned
 
