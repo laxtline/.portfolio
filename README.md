@@ -94,7 +94,7 @@ I learned that loading a video and playing it are two different things to manage
 
 ## Contributors
 
-I'm [laxtline](https://github.com/laxtline). I also credit [Lang00112](https://github.com/Lang00112) here.
+I'm [laxtline](https://github.com/laxtline).
 
 ## Contact
 
