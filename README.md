@@ -54,22 +54,6 @@ I wanted one place to share my work and a reason to get better at plain JavaScri
 
 I left Git’s `.git` metadata and local tooling out of the tree. The website runs without `node_modules`, `__pycache__` or a virtual environment.
 
-## How to run locally
-
-1. Install Git and Python 3 if you don’t have them. You’ll also need a browser and an internet connection to load the gallery media.
-2. Clone the repo and open its folder.
-
-   ```bash
-   git clone https://github.com/laxtline/Laxt-line-Studio-Official.git
-   cd Laxt-line-Studio-Official
-   ```
-3. Start the local server. I don’t use a package install or build step for this site.
-
-   ```bash
-   python -m http.server 8000
-   ```
-4. Open [localhost:8000](http://localhost:8000). On Windows, you can also run `py -m http.server 8000` if you have the Python launcher.
-
 ## Environment variables
 
 I don’t use environment variables in this static build, so there’s no `.env` or `.env.example` to copy. The public ImageKit delivery URL and the two gallery manifest paths are set in `index.html`. You can run the public gallery with the existing settings.
