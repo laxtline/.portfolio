@@ -245,7 +245,7 @@ if(nav){
     if(!scrollTicking){
       requestAnimationFrame(()=>{
         if(window.scrollY>80){nav.style.borderBottomColor='rgba(232,57,42,0.15)'}
-        else{nav.style.borderBottomColor='rgba(255,255,255,0.06)'}
+        else{nav.style.borderBottomColor='var(--nav-border-top, rgba(255,255,255,0.06))'}
         scrollTicking=false;
       });
       scrollTicking=true;

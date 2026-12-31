@@ -1,0 +1,278 @@
+/* =====================================================================
+   LAXTLINE — theme.css  (Light / Dark mode)
+   ---------------------------------------------------------------------
+   Loaded LAST so it can override both main.css and gallery.css.
+
+   DARK  = the original brand look. Nothing here changes it; every rule
+           below is scoped to  html[data-theme="light"] .
+   LIGHT = warm editorial paper: cream surfaces, ink text, brand red kept.
+           Media cards, the hero, the fullscreen lightbox and the sound
+           prompt intentionally stay dark — they are cinema surfaces.
+   ===================================================================== */
+
+:root{
+  --nav-border-top: rgba(255,255,255,0.06);
+  --paper:   #f4f0e8;
+  --paper-2: #ece6da;
+  --ink:     #141414;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME TOGGLE BUTTON  (navbar + mobile menu)
+   ═══════════════════════════════════════════════════════════════ */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:.9rem;
+  z-index:2;
+}
+.theme-toggle{
+  position:relative;
+  z-index:2;
+  width:40px;
+  height:40px;
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.04);
+  color:var(--white);
+  cursor:pointer;
+  transition:border-color .3s, background .3s, color .3s, transform .3s, box-shadow .3s;
+}
+.theme-toggle:hover{
+  border-color:var(--red);
+  color:var(--red);
+  background:rgba(232,57,42,.08);
+  transform:translateY(-2px) rotate(14deg);
+  box-shadow:0 0 0 4px rgba(232,57,42,.12);
+}
+.theme-toggle .ico{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.theme-toggle .ico-moon{ display:none; }
+html[data-theme="light"] .theme-toggle{
+  border-color:rgba(20,20,20,.22);
+  background:rgba(20,20,20,.04);
+  color:var(--ink);
+}
+html[data-theme="light"] .theme-toggle:hover{
+  border-color:var(--red);
+  color:var(--red);
+  background:rgba(232,57,42,.08);
+}
+html[data-theme="light"] .theme-toggle .ico-sun{ display:none; }
+html[data-theme="light"] .theme-toggle .ico-moon{ display:block; }
+
+/* Mobile-menu variant — icon + text pill */
+.mobile-theme-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:.7rem;
+  padding:.75rem 1.7rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.05);
+  color:var(--white);
+  font-family:var(--font-mono);
+  font-size:.62rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:border-color .3s, color .3s, background .3s;
+}
+.mobile-theme-toggle .ico{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.mobile-theme-toggle .ico-moon{ display:none; }
+.mobile-theme-toggle:hover{ border-color:var(--red); color:var(--red); }
+html[data-theme="light"] .mobile-theme-toggle{
+  border-color:rgba(20,20,20,.25);
+  background:rgba(20,20,20,.04);
+  color:var(--ink);
+}
+html[data-theme="light"] .mobile-theme-toggle .ico-sun{ display:none; }
+html[data-theme="light"] .mobile-theme-toggle .ico-moon{ display:block; }
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT THEME — tokens
+   The --gray* / --muted* tokens are only ever used for surfaces,
+   borders and secondary text in the content sections, so flipping
+   them here re-skins About / Services / Software / Contact / Footer
+   automatically. --black / --white stay raw brand values and are
+   overridden per component below.
+   ═══════════════════════════════════════════════════════════════ */
+html[data-theme="light"]{
+  color-scheme: light;
+  --nav-border-top: rgba(20,20,20,0.08);
+  --gray:  #ece6da;
+  --gray2: #e3dccf;
+  --gray3: #d6cebf;
+  --muted: #6b655c;
+  --muted2:#8a8378;
+}
+
+html[data-theme="light"] body{
+  background:var(--paper);
+  color:var(--ink);
+}
+
+/* ── NAV ── */
+html[data-theme="light"] nav{
+  background:rgba(244,240,232,.95);
+  border-bottom-color:rgba(20,20,20,.08);
+}
+html[data-theme="light"] .nav-logo svg{ stroke:#141414; }
+html[data-theme="light"] .nav-logo-text,
+html[data-theme="light"] .nav-links a,
+html[data-theme="light"] .nav-cta{ color:var(--ink); }
+html[data-theme="light"] .nav-links a:hover{ color:var(--red); }
+html[data-theme="light"] .nav-cta:hover{ color:#fff; }
+html[data-theme="light"] .hamburger span{ background:var(--ink); }
+
+/* ── MOBILE NAV OVERLAY ── */
+html[data-theme="light"] .mobile-nav{
+  background:rgba(244,240,232,.98);
+}
+html[data-theme="light"] .mobile-nav a{ color:var(--ink); }
+html[data-theme="light"] .mobile-nav a:hover{ color:var(--red); }
+html[data-theme="light"] .mobile-nav .nav-cta-mob:hover{ color:#fff; }
+
+/* ── HERO stays a dark cinema frame; just lift its muted labels ── */
+html[data-theme="light"] .hero-scroll,
+html[data-theme="light"] .hero-stat-label{ color:rgba(245,242,238,.72); }
+
+/* ── SECTION HEADINGS / SHARED TYPE ── */
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .about-bio em,
+html[data-theme="light"] .service-name,
+html[data-theme="light"] .sw-name,
+html[data-theme="light"] .sw-card.sw-highlight .sw-name,
+html[data-theme="light"] .footer-logo,
+html[data-theme="light"] .allwork-title,
+html[data-theme="light"] .sm-big-label{ color:var(--ink); }
+
+/* Red headline glow was tuned for black; on cream it reads as a pink smudge */
+html[data-theme="light"] .fx-title.fx-in em{ text-shadow:0 0 14px rgba(232,57,42,.18); }
+html[data-theme="light"] .sm-big-label em{ text-shadow:0 0 16px rgba(232,57,42,.18); }
+
+/* ── WORK ── */
+html[data-theme="light"] .work{ background:var(--paper); }
+html[data-theme="light"] .work-all,
+html[data-theme="light"] .work-drive-btn{ color:var(--ink); }
+html[data-theme="light"] .work-all:hover,
+html[data-theme="light"] .work-drive-btn:hover{ color:#fff; }
+html[data-theme="light"] .sm-hint{ color:rgba(20,20,20,.5); }
+html[data-theme="light"] .sm-hint-line{ background:rgba(20,20,20,.22); }
+html[data-theme="light"] .scroll-more:hover .sm-big-label{ color:var(--ink); }
+
+/* ── ABOUT ── (the portrait/studio block stays a dark photo card) */
+html[data-theme="light"] .about-bio{ color:rgba(20,20,20,.82); }
+html[data-theme="light"] .skill-tag{
+  border-color:rgba(20,20,20,.18);
+  color:rgba(20,20,20,.72);
+}
+html[data-theme="light"] .skill-tag:hover{ color:var(--ink); }
+
+/* ── SERVICES ── */
+html[data-theme="light"] .services{ background:var(--gray); }
+html[data-theme="light"] .services-bg{
+  opacity:.16;
+  filter:blur(3px) grayscale(40%);
+}
+html[data-theme="light"] .services-overlay{
+  background:linear-gradient(to bottom,
+    rgba(236,230,218,.9) 0%,
+    rgba(236,230,218,.8) 50%,
+    rgba(236,230,218,.9) 100%);
+}
+html[data-theme="light"] .service-desc{ color:rgba(20,20,20,.76); }
+html[data-theme="light"] .service-item:hover{ background:rgba(232,57,42,.06); }
+
+/* ── SOFTWARE ── */
+html[data-theme="light"] .software{ background:var(--paper); }
+html[data-theme="light"] .software-bg{
+  opacity:.1;
+  filter:blur(7px) grayscale(45%);
+}
+html[data-theme="light"] .software-overlay{
+  background:linear-gradient(to bottom,
+    rgba(244,240,232,.9) 0%,
+    rgba(244,240,232,.82) 50%,
+    rgba(244,240,232,.9) 100%);
+}
+html[data-theme="light"] .sw-card{ background:rgba(255,255,255,.35); }
+html[data-theme="light"] .sw-card:hover{ background:rgba(232,57,42,.06); }
+
+/* ── CONTACT ── */
+html[data-theme="light"] .contact{ background:var(--gray); }
+html[data-theme="light"] .contact::before{
+  background:
+    radial-gradient(ellipse 80% 60% at 80% 50%, rgba(232,57,42,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(232,57,42,.05) 0%, transparent 60%),
+    repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(20,20,20,.035) 79px,rgba(20,20,20,.035) 80px),
+    repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(20,20,20,.035) 79px,rgba(20,20,20,.035) 80px);
+}
+html[data-theme="light"] .contact::after{ -webkit-text-stroke:1px rgba(232,57,42,.09); }
+html[data-theme="light"] .contact .reveal > p{ color:rgba(20,20,20,.8) !important; }
+html[data-theme="light"] .contact-info-value{ color:var(--ink); }
+html[data-theme="light"] .contact-info-link:hover{ color:var(--red); }
+html[data-theme="light"] .whatsapp-btn{ color:var(--ink); }
+html[data-theme="light"] .whatsapp-btn:hover{ color:#080808; }
+
+/* ── SOCIALS ── */
+html[data-theme="light"] .socials-section{ background:var(--paper); }
+html[data-theme="light"] .socials-bg-text{ -webkit-text-stroke:1px rgba(232,57,42,.07); }
+html[data-theme="light"] .socials-header p{ color:rgba(20,20,20,.68) !important; }
+html[data-theme="light"] .social-btn{
+  background:#fff;
+  border-color:rgba(20,20,20,.14);
+  color:var(--ink);
+  box-shadow:0 1px 2px rgba(20,20,20,.05);
+}
+html[data-theme="light"] .social-btn:hover{ color:#fff; }
+html[data-theme="light"] .social-btn-arrow{ color:var(--red); }
+/* The three white-accent platforms become ink-accent on white cards */
+html[data-theme="light"] .sb-threads,
+html[data-theme="light"] .sb-x,
+html[data-theme="light"] .sb-github{ --btn-accent:#141414; --btn-glow:20,20,20; }
+html[data-theme="light"] .sb-threads:hover,
+html[data-theme="light"] .sb-x:hover,
+html[data-theme="light"] .sb-github:hover{ color:#fff; }
+html[data-theme="light"] .social-btn.sb-snapchat:hover{ color:#0a0a0a; }
+
+/* ── FOOTER ── */
+html[data-theme="light"] footer{ background:var(--paper); }
+
+/* ── ALL WORK ── */
+html[data-theme="light"] #all-work{ background:var(--paper); }
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR — small-screen fit for the extra theme button
+   (keeps the original Hire Me CTA visible down to 381px)
+   ═══════════════════════════════════════════════════════════════ */
+@media(max-width:600px){
+  .nav-right{ gap:.55rem; }
+  .theme-toggle{ width:36px; height:36px; }
+  .theme-toggle .ico{ width:16px; height:16px; }
+  .nav-right .nav-cta{ padding:.5rem 1rem; letter-spacing:2px; }
+}
+
+/* The hidden admin trigger (js/06-admin.js) is pinned top-right at z-index
+   6000. On tablets/phones that spot is the hamburger menu — move it to the
+   bottom-right corner there so it never swallows a menu tap. */
+@media(max-width:1024px){
+  .admin-trigger{ top:auto; bottom:18px; right:14px; }
+}
+html[data-theme="light"] .admin-trigger{ color:rgba(20,20,20,.26); }
+
+/* ═══════════════════════════════════════════════════════════════
+   VIEW TRANSITION — soft cross-fade while toggling (JS-driven)
+   ═══════════════════════════════════════════════════════════════ */
+::view-transition-old(root),
+::view-transition-new(root){
+  animation-duration:.32s;
+  animation-timing-function:ease;
+}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root),
+  ::view-transition-new(root){ animation:none; }
+}
